@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeFinder - Discover Amazing Dishes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">🍳 RecipeFinder</div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link" onclick="showSection('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="showSection('recipes')">Recipes</a>
+                    
+                    <!-- Auth buttons (shown when not logged in) -->
+                    <span id="auth-buttons">
+                        <a href="#" class="btn" onclick="showAuthModal('login')">Login</a>
+                        <a href="#" class="btn btn-secondary" onclick="showAuthModal('register')">Register</a>
+                    </span>
+                    
+                    <!-- User section (shown when logged in) -->
+                    <span id="user-section" style="display: none;">
+                        <span id="welcome-text" class="nav-link"></span>
+                        <span id="admin-link" class="nav-link hidden" onclick="showSection('admin')">Admin</span>
+                        <a href="#" class="btn" onclick="logout()">Logout</a>
+                    </span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-form">
+            <button class="close-btn" onclick="hideAuthModal()">&times;</button>
+            <h2 id="authTitle">Login</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group" id="emailGroup" style="display: none;">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;" id="authSubmit">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                <span id="authSwitch">Don't have an account? <a href="#" onclick="switchAuthMode()">Register</a></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="recipe-modal">
+        <div class="recipe-detail">
+            <button class="close-btn" onclick="hideRecipeModal()">&times;</button>
+            <div class="recipe-detail-header">
+                <img id="modalRecipeImage" class="recipe-detail-image" src="" alt="">
+            </div>
+            <div class="recipe-detail-content">
+                <h2 id="modalRecipeTitle"></h2>
+                <p id="modalRecipeDescription"></p>
+                <div class="video-section">
+                    <h3>Watch How to Make It</h3>
+                    <div id="modalRecipeVideo"></div>
+                </div>
+                <h3>Ingredients</h3>
+                <ul id="modalRecipeIngredients"></ul>
+                <h3>Instructions</h3>
+                <ol id="modalRecipeInstructions"></ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="homeSection">
+            <div class="hero">
+                <div class="container">
+                    <h1>Discover Amazing Recipes</h1>
+                    <p>From authentic Indian curries to Italian pastas, explore cuisines from around the world</p>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for recipes..." onkeyup="searchRecipes()">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recipes Section -->
+        <section id="recipesSection" class="recipes-section">
+            <div class="container">
+                <h2 class="section-title">Popular Recipes</h2>
+                
+                <!-- Cuisine Filter Tabs -->
+                <div class="cuisine-tabs">
+                    <h3 style="width: 100%; text-align: center; margin-bottom: 1rem; color: #333;">Filter by Cuisine</h3>
+                    <button class="cuisine-tab active" onclick="filterByCuisine('all')">All</button>
+                    <button class="cuisine-tab" onclick="filterByCuisine('indian')">Indian</button>
+                    <button class="cuisine-tab" onclick="filterByCuisine('chinese')">Chinese</button>
+                    <button class="cuisine-tab" onclick="filterByCuisine('italian')">Italian</button>
+                    <button class="cuisine-tab" onclick="filterByCuisine('western')">Western</button>
+                </div>
+
+                <!-- Dietary Filter Tabs -->
+                <div class="dietary-tabs">
+                    <h3 style="width: 100%; text-align: center; margin-bottom: 1rem; color: #333;">Filter by Diet</h3>
+                    <button class="dietary-tab active" onclick="filterByDietary('all')">All</button>
+                    <button class="dietary-tab" onclick="filterByDietary('vegetarian')">🥬 Vegetarian</button>
+                    <button class="dietary-tab" onclick="filterByDietary('vegan')">🌱 Vegan</button>
+                    <button class="dietary-tab" onclick="filterByDietary('non-vegetarian')">🍖 Non-Vegetarian</button>
+                </div>
+                </div>
+
+                <div class="recipes-grid" id="recipesGrid">
+                    <!-- Recipes will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <div id="adminSection" class="admin-panel container">
+            <h2>Admin Panel - Registered Members</h2>
+            <div class="members-list" id="membersList">
+                <!-- Members will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
